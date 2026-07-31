@@ -1,3 +1,9 @@
+## 0.2.2
+
+- Fix an O(n^2) leading-zero scan in `FastBase58DecodingAlphabet` (use
+  `codeUnitAt` instead of rebuilding the rune list each iteration).
+- Allow Dart 3.
+
 ## 0.2.1
 
 - fix bug: [Incorrect Decoding when running Dart in Browser Environment](https://github.com/C0MM4ND/dart_fast_base58/issues/2)
