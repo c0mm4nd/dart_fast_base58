@@ -120,7 +120,9 @@ List<int> FastBase58DecodingAlphabet(String str, Alphabet alphabet) {
   var b58sz = str.length;
 
   var zcount = 0;
-  for (var i = 0; i < b58sz && str.runes.toList()[i] == zero; i++) {
+  // base58 strings are ASCII; use codeUnitAt to avoid rebuilding the rune list
+  // on every iteration (the previous form was O(n^2)).
+  for (var i = 0; i < b58sz && str.codeUnitAt(i) == zero; i++) {
     zcount++;
   }
 
